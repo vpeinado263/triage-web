@@ -22,10 +22,14 @@
         <h2>¿Por qué atienden primero a otras personas?</h2>
         
         <figure>
-            <img
-               src="../../public/image/triage.webp"
-               alt="Ilustarcion de Gurdia-hospitalaria"
-               width="400">
+            <picture>
+                <source srcset="../../public/image/triage.webp" type="image/webp">
+                <img
+                    src="../../public/image/triage.webp"
+                    alt="Ilustración de Guardia hospitalaria"
+                    width="400"
+                    loading="lazy">
+            </picture>
             <figcaption>
                 En salud no siempre se sigue el orden de llegada.
             </figcaption>
@@ -111,39 +115,39 @@
         <!-- Formulario -->
         <section id="formulario">
             <h2>Autoevaluación TRIAGE</h2>
-            <form>
-                <label for="nombre">Nombre:</label>
-                <input type="text" id="nombre" name="nombre">
-            
-                <br><br>
-            
-                <label for="email">Correo:</label>
-                <input type="email" id="email" name="email">
-            
-                <br><br>
-            
-                <label for="mensaje">
-                    Describa brevemente su situación:
-                </label>
-            
-                <br>
-            
-                <textarea
-                    id="mensaje"
-                    name="mensaje"
-                    rows="5"
-                    cols="40">
-                </textarea>
-            
-                <br><br>
-            
+            <p class="disclaimer">Esta herramienta es solo orientativa educativa. <strong>No sustituye valoración médica profesional.</strong> Ante duda, acuda a urgencias.</p>
+            <form action="#" method="POST" id="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Su nombre completo" autocomplete="name" aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo:</label>
+                    <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com" autocomplete="email" aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Describa brevemente su situación (síntomas, duración, intensidad):</label>
+                    <textarea
+                        id="mensaje"
+                        name="mensaje"
+                        rows="5"
+                        cols="40"
+                        required
+                        placeholder="Ej: dolor torácico opresivo 30 min, dificultad respiratoria, fiebre 39°C 2 días..."
+                        aria-required="true"></textarea>
+                </div>
+
                 <button 
-                class="card-button "
-                type="submit">
-                    Enviar
+                    class="card-button"
+                    type="submit">
+                    Evaluar orientación
                 </button>
-            
+                <div id="form-message" class="form-message" aria-live="polite"></div>
             </form>
+            
+            <div id="triage-result" class="triage-result" style="display: none;" aria-live="polite"></div>
         </section>   
     </main>
     <hr>
@@ -156,7 +160,7 @@
         
         <address>
             <strong>Contacto:</strong><br>
-            <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox">vpeinado263@gmail.com</a><br>
+            <a href="mailto:vpeinado263@gmail.com">vpeinado263@gmail.com</a><br>
             <a href="tel:+1234567890">444-5555-5</a><br>
             <a href="https://github.com/vpeinado263" target="_blank" rel="noopener noreferrer">GitHub</a>
         </address>
@@ -167,6 +171,9 @@
             Profesional de la Salud | Estudiante de Desarrollo de Software
         </div>
     </footer>
-    
+
+    <script type="module" src="../js/triage-core.js"></script>
+    <script type="module" src="../js/triage-ui.js"></script>
+
 </body>
 </html>
