@@ -32,3 +32,5 @@ temp/
 # Configuración local
 .env
 .env.local
+
+.kilo
