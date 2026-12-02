@@ -8,25 +8,29 @@
   "outputDirectory": ".",
   "rewrites": [
     {
-      "source": "/src/pages/(.*)",
-      "destination": "/src/pages/$1"
+      "source": "/pages/(.*)",
+      "destination": "/pages/$1"
     },
     {
-      "source": "/src/(.*)",
-      "destination": "/src/$1"
+      "source": "/img/(.*)",
+      "destination": "/img/$1"
     },
     {
-      "source": "/public/(.*)",
-      "destination": "/public/$1"
+      "source": "/styles/(.*)",
+      "destination": "/styles/$1"
+    },
+    {
+      "source": "/js/(.*)",
+      "destination": "/js/$1"
     },
     {
       "source": "/(.*)",
-      "destination": "/src/pages/index.html"
+      "destination": "/pages/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/public/image/(.*)\\.webp",
+      "source": "/img/(.*)\\.webp",
       "headers": [
         {
           "key": "Cache-Control",
@@ -35,7 +39,7 @@
       ]
     },
     {
-      "source": "/public/image/(.*)\\.ico",
+      "source": "/img/(.*)\\.ico",
       "headers": [
         {
           "key": "Cache-Control",
@@ -44,7 +48,7 @@
       ]
     },
     {
-      "source": "/src/js/(.*)\\.js",
+      "source": "/js/(.*)\\.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -57,7 +61,7 @@
       ]
     },
     {
-      "source": "/src/styles/(.*)\\.css",
+      "source": "/styles/(.*)\\.css",
       "headers": [
         {
           "key": "Cache-Control",
