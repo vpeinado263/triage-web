@@ -6,7 +6,6 @@
   "devCommand": "",
   "installCommand": "",
   "outputDirectory": ".",
-  "public": true,
   "rewrites": [
     {
       "source": "/src/pages/(.*)",
